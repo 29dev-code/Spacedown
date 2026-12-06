@@ -7,7 +7,7 @@
   </p>
   <p>
     macOS 13+ · Apple Silicon · MIT ·
-    <a href="https://github.com/Czw96/Spacedown/releases/latest">v1.0.23</a>
+    <a href="https://github.com/29dev-code/Spacedown/releases/latest">v1.0.24</a>
   </p>
 </div>
 
@@ -28,8 +28,33 @@ Double-click and you get a read-only tabbed window for several documents at once
 
 ## Install
 
-Download the `.dmg` from the [latest release](https://github.com/Czw96/Spacedown/releases/latest),
+**One line in a terminal** (recommended — works immediately)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/29dev-code/Spacedown/master/scripts/install.sh | bash
+```
+
+Files fetched by `curl` carry no `com.apple.quarantine` attribute, so Gatekeeper never steps in.
+
+**Download the dmg**
+
+Get the `.dmg` from the [latest release](https://github.com/29dev-code/Spacedown/releases/latest),
 open it, and drag Spacedown into Applications.
+
+The bundle is ad-hoc signed and not notarized, so a browser-downloaded copy is blocked once on
+first launch. Clear it with:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Spacedown.app
+```
+
+or use System Settings → Privacy & Security → Open Anyway (right-click → Open stopped working
+in macOS 15).
+
+**After installing**
+
+Select a `.md` in Finder and press space. If another extension already claims markdown (WPS, for
+example), launch Spacedown once and pick 「显示 → 接管 Markdown 空格预览」 from the menu.
 
 ## Usage
 

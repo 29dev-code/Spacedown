@@ -7,7 +7,7 @@
   </p>
   <p>
     macOS 13+ · Apple Silicon · MIT ·
-    <a href="https://github.com/Czw96/Spacedown/releases/latest">v1.0.23</a>
+    <a href="https://github.com/29dev-code/Spacedown/releases/latest">v1.0.24</a>
   </p>
 </div>
 
@@ -27,8 +27,31 @@ Spacedown 接管这一步：Finder 里选中 `.md` 按空格，出来的是排�
 
 ## 安装
 
-从 [最新 Release](https://github.com/Czw96/Spacedown/releases/latest) 下载 `.dmg`，双击挂载，
+**终端一行**（推荐，装完直接可用）
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/29dev-code/Spacedown/master/scripts/install.sh | bash
+```
+
+终端下载的文件不带 `com.apple.quarantine` 标记，Gatekeeper 不介入，装完按空格就能看。
+
+**下载 dmg**
+
+从 [最新 Release](https://github.com/29dev-code/Spacedown/releases/latest) 下载 `.dmg`，双击挂载，
 把 Spacedown 拖进「应用程序」。
+
+本包是 ad-hoc 签名、未公证，浏览器下载的副本首次打开会被拦一次。放行方式：
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Spacedown.app
+```
+
+或「系统设置 → 隐私与安全性 → 仍要打开」（macOS 15 起右键「打开」不再管用）。
+
+**装好之后**
+
+Finder 里选中 `.md` 按空格即可。若机器上还装着 WPS 这类同样接管 markdown 的扩展，
+启动一次 Spacedown，在菜单「显示 → 接管 Markdown 空格预览」里选一次。
 
 ## 用起来
 

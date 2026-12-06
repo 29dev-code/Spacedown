@@ -9,8 +9,8 @@ final class UpdateChecker {
 
     static let shared = UpdateChecker()
 
-    nonisolated private static let feed = URL(string: "https://api.github.com/repos/Czw96/Spacedown/releases/latest")!
-    private static let releasesPage = "https://github.com/Czw96/Spacedown/releases"
+    nonisolated private static let feed = URL(string: "https://api.github.com/repos/29dev-code/Spacedown/releases/latest")!
+    private static let releasesPage = "https://github.com/29dev-code/Spacedown/releases"
     /// 正在显示的更新面板。不持有引用的话，窗口一失去焦点就可能被释放。
     private var prompt: UpdatePromptWindow?
     /// 已下载校验完、等待用户点「重新启动」的包。

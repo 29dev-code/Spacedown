@@ -20,7 +20,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 APP_NAME="Spacedown"
-REPO="Czw96/Spacedown"                      # 源码仓库；Release 也发在这里
+REPO="29dev-code/Spacedown"                 # 源码仓库；Release 也发在这里
 OUT="Distribution/build"
 # 构建目录必须放在 Spotlight 不索引的地方（实测：~/Library/Caches 与 /tmp 不被索引，
 # 仓库内与 ~/Library/Developer 都会被索引）。否则搜 Spacedown.app 会同时命中
@@ -141,14 +141,16 @@ TXT
     fi
 
     ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
-    SHA_DMG=$(shasum -a 256 "$DMG" | awk '{print $1}')
-    SHA_ZIP=$(shasum -a 256 "$ZIP" | awk '{print $1}')
 
 else
     echo "==> 跳过构建，复用已打好的产物"
     [[ -f "$DMG" ]] || { echo "找不到 $DMG —— --skip-build 需要先成功打包过一次"; exit 1; }
     [[ -f "$ZIP" ]] || { echo "找不到 $ZIP —— --skip-build 需要先成功打包过一次"; exit 1; }
 fi
+
+# 校验文件：终端安装是唯一免 Gatekeeper 的路径，用户得能自己核对下载到的东西
+SUMS="$OUT/SHA256SUMS"
+( cd "$OUT" && shasum -a 256 "$(basename "$DMG")" "$(basename "$ZIP")" > "$(basename "$SUMS")" )
 
 # ---------------------------------------------------------------- 更新包签名
 
@@ -162,6 +164,8 @@ if [[ -f "$HOME/.spacedown-signing/update-signing.key" ]]; then
 else
     echo "⚠️  没有更新签名私钥（~/.spacedown-signing/update-signing.key），跳过签名"
     rm -f "$SIGNATURE"
+    # 必须置空：否则下面的 ${SIGNATURE:+...} 会把一个不存在的路径塞给 gh
+    SIGNATURE=""
 fi
 
 # ---------------------------------------------------------------- 发布
@@ -178,13 +182,26 @@ if [[ $PUBLISH -eq 1 ]]; then
         cat > "$NOTES" <<TXT
 macOS 13+ / Apple Silicon。
 
-**安装**
-1. 下载 dmg，双击挂载，把 Spacedown 拖进「应用程序」
-2. 首次打开：按提示去「系统设置 → 隐私与安全性 → 仍要打开」（未公证版本）
-3. 启动一次后，菜单「显示 → 接管 Markdown 空格预览」
+**装（终端一行，推荐）**
+终端下载不带 quarantine 标记，装完直接可用：
+
+    curl -fsSL https://raw.githubusercontent.com/${REPO}/master/scripts/install.sh | bash
+
+**装（浏览器下载 dmg）**
+双击挂载，把 Spacedown 拖进「应用程序」。本包只有 ad-hoc 签名、未公证，首次打开会被
+Gatekeeper 拦：去「系统设置 → 隐私与安全性 → 仍要打开」，或执行
+
+    xattr -dr com.apple.quarantine /Applications/Spacedown.app
+
+**用**
+装好后在 Finder 里选中 .md 按空格即可。若机器上还装着 WPS 等同样接管 markdown 的扩展，
+启动一次后在菜单「显示 → 接管 Markdown 空格预览」里选一次。
+
+**校验**
+同目录的 SHA256SUMS 可用 shasum -a 256 -c SHA256SUMS 核对。
 TXT
     fi
-    gh release create "v$VERSION" "$DMG" "$ZIP" ${SIGNATURE:+"$SIGNATURE"} \
+    gh release create "v$VERSION" "$DMG" "$ZIP" "$SUMS" ${SIGNATURE:+"$SIGNATURE"} \
         --repo "$REPO" \
         --title "$APP_NAME $VERSION" \
         --notes-file "$NOTES"
