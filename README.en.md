@@ -31,7 +31,7 @@ Double-click and you get a read-only tabbed window for several documents at once
 **One line in a terminal** (recommended — works immediately)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/29dev-code/Spacedown/master/scripts/install.sh | bash
+curl -fsSL https://cdn.jsdelivr.net/gh/29dev-code/Spacedown@master/scripts/install.sh | bash
 ```
 
 Files fetched by `curl` carry no `com.apple.quarantine` attribute, so Gatekeeper never steps in.

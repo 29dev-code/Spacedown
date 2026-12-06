@@ -30,7 +30,7 @@ Spacedown 接管这一步：Finder 里选中 `.md` 按空格，出来的是排�
 **终端一行**（推荐，装完直接可用）
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/29dev-code/Spacedown/master/scripts/install.sh | bash
+curl -fsSL https://cdn.jsdelivr.net/gh/29dev-code/Spacedown@master/scripts/install.sh | bash
 ```
 
 终端下载的文件不带 `com.apple.quarantine` 标记，Gatekeeper 不介入，装完按空格就能看。

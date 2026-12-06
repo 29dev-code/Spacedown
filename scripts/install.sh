@@ -12,13 +12,22 @@ BUNDLE_ID="cn.29dev.Spacedown"
 
 VERSION="${1:-}"
 if [[ -z "$VERSION" ]]; then
-    # 跟 releases/latest 的跳转拿 tag，比解析 API 的 JSON 少一层依赖
-    TAG=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "https://github.com/$REPO/releases/latest")
+    # 跟 releases/latest 的跳转拿 tag，比解析 API 的 JSON 少一层依赖。
+    # 这条链路会偶发 502，重试几次；全失败时提示用户手动指定版本。
+    TAG=$(curl -fsSLI --retry 6 --retry-delay 2 --retry-all-errors --connect-timeout 15 \
+        -o /dev/null -w '%{url_effective}' \
+        "https://github.com/$REPO/releases/latest" 2>/dev/null || true)
     VERSION="${TAG##*/tag/v}"
 fi
-[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "拿不到版本号（得到：$VERSION）"; exit 1; }
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] \
+    || { echo "拿不到版本号（得到：${VERSION:-空}）。可手动指定：bash install.sh 1.0.24"; exit 1; }
 
 URL="https://github.com/$REPO/releases/download/v$VERSION/$APP-$VERSION.dmg"
+# 国内直连 GitHub 的 release 资产偶发 502，给一个自建镜像的出口
+if [[ -n "${SPACEDOWN_MIRROR:-}" ]]; then
+    URL="${SPACEDOWN_MIRROR%/}/$APP-$VERSION.dmg"
+fi
+
 TMP=$(mktemp -d)
 MNT="$TMP/mnt"
 mkdir -p "$MNT"
@@ -30,7 +39,16 @@ cleanup() {
 trap cleanup EXIT
 
 echo "==> Spacedown $VERSION"
-curl -fL --progress-bar -o "$TMP/$APP.dmg" "$URL"
+if [[ -n "${SPACEDOWN_DMG:-}" ]]; then
+    # 已经用 AirDrop / U 盘拿到 dmg 时，跳过下载
+    echo "    使用本地安装包 $SPACEDOWN_DMG"
+    cp "$SPACEDOWN_DMG" "$TMP/$APP.dmg"
+else
+    echo "    $URL"
+    # 重试而不是让用户重跑：502 是这条链路上的常态，不是脚本的问题
+    curl -fL --retry 6 --retry-delay 2 --retry-all-errors --connect-timeout 15 \
+        --progress-bar -o "$TMP/$APP.dmg" "$URL"
+fi
 
 echo "==> 挂载"
 hdiutil attach "$TMP/$APP.dmg" -nobrowse -quiet -mountpoint "$MNT"

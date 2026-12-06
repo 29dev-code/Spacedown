@@ -185,7 +185,7 @@ macOS 13+ / Apple Silicon。
 **装（终端一行，推荐）**
 终端下载不带 quarantine 标记，装完直接可用：
 
-    curl -fsSL https://raw.githubusercontent.com/${REPO}/master/scripts/install.sh | bash
+    curl -fsSL https://cdn.jsdelivr.net/gh/${REPO}@master/scripts/install.sh | bash
 
 **装（浏览器下载 dmg）**
 双击挂载，把 Spacedown 拖进「应用程序」。本包只有 ad-hoc 签名、未公证，首次打开会被
