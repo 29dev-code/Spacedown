@@ -7,7 +7,7 @@
   </p>
   <p>
     macOS 13+ · Apple Silicon · MIT ·
-    <a href="https://github.com/29dev-code/Spacedown/releases/latest">v1.0.24</a>
+    <a href="https://github.com/29dev-code/Spacedown/releases/latest">v1.0.25</a>
   </p>
 </div>
 

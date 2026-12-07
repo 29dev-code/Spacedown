@@ -182,23 +182,13 @@ if [[ $PUBLISH -eq 1 ]]; then
         cat > "$NOTES" <<TXT
 macOS 13+ / Apple Silicon。
 
-**装（终端一行，推荐）**
-终端下载不带 quarantine 标记，装完直接可用：
+**安装**
 
     curl -fsSL https://cdn.jsdelivr.net/gh/${REPO}@master/scripts/install.sh | bash
 
-**装（浏览器下载 dmg）**
-双击挂载，把 Spacedown 拖进「应用程序」。本包只有 ad-hoc 签名、未公证，首次打开会被
-Gatekeeper 拦：去「系统设置 → 隐私与安全性 → 仍要打开」，或执行
-
-    xattr -dr com.apple.quarantine /Applications/Spacedown.app
-
-**用**
-装好后在 Finder 里选中 .md 按空格即可。若机器上还装着 WPS 等同样接管 markdown 的扩展，
-启动一次后在菜单「显示 → 接管 Markdown 空格预览」里选一次。
-
 **校验**
-同目录的 SHA256SUMS 可用 shasum -a 256 -c SHA256SUMS 核对。
+
+同目录的 SHA256SUMS 可用 \`shasum -a 256 -c SHA256SUMS\` 核对。
 TXT
     fi
     gh release create "v$VERSION" "$DMG" "$ZIP" "$SUMS" ${SIGNATURE:+"$SIGNATURE"} \
