@@ -1,7 +1,7 @@
 #!/bin/bash
 # 一行安装：终端下载的文件不带 com.apple.quarantine，装完不需要任何放行操作。
 #
-#   curl -fsSL https://raw.githubusercontent.com/29dev-code/Spacedown/master/scripts/install.sh | bash
+#   curl -fsSL https://cdn.jsdelivr.net/gh/29dev-code/Spacedown@master/scripts/install.sh | bash
 #
 # 装指定版本：... | bash -s -- 1.0.24
 set -euo pipefail
