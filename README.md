@@ -35,12 +35,13 @@ curl -fsSL https://cdn.jsdelivr.net/gh/29dev-code/Spacedown@master/scripts/insta
 
 终端下载的文件不带 `com.apple.quarantine` 标记，Gatekeeper 不介入，装完按空格就能看。
 
-**下载 dmg**
+**下载 dmg**（会多一步，见下）
 
 从 [最新 Release](https://github.com/29dev-code/Spacedown/releases/latest) 下载 `.dmg`，双击挂载，
 把 Spacedown 拖进「应用程序」。
 
-本包是 ad-hoc 签名、未公证，浏览器下载的副本首次打开会被拦一次。放行方式：
+本包是 ad-hoc 签名、未走公证，浏览器下载的副本会带上隔离标记，首次打开必然被 Gatekeeper 拦一次。
+放行方式：
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Spacedown.app

@@ -36,13 +36,13 @@ curl -fsSL https://cdn.jsdelivr.net/gh/29dev-code/Spacedown@master/scripts/insta
 
 Files fetched by `curl` carry no `com.apple.quarantine` attribute, so Gatekeeper never steps in.
 
-**Download the dmg**
+**Download the dmg** (one extra step, see below)
 
 Get the `.dmg` from the [latest release](https://github.com/29dev-code/Spacedown/releases/latest),
 open it, and drag Spacedown into Applications.
 
-The bundle is ad-hoc signed and not notarized, so a browser-downloaded copy is blocked once on
-first launch. Clear it with:
+The bundle is ad-hoc signed and not notarized, so a browser-downloaded copy carries the quarantine
+flag and is always blocked once on first launch. Clear it with:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Spacedown.app
