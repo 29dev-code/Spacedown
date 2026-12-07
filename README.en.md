@@ -32,13 +32,6 @@ Double-click and you get a read-only tabbed window for several documents at once
 curl -fsSL https://cdn.jsdelivr.net/gh/29dev-code/Spacedown@master/scripts/install.sh | bash
 ```
 
-Files fetched by `curl` carry no `com.apple.quarantine` attribute, so Gatekeeper never steps in.
-
-**After installing**
-
-Select a `.md` in Finder and press space. If another extension already claims markdown (WPS, for
-example), launch Spacedown once and pick 「显示 → 接管 Markdown 空格预览」 from the menu.
-
 ## Usage
 
 | Action | Shortcut |

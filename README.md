@@ -31,13 +31,6 @@ Spacedown 接管这一步：Finder 里选中 `.md` 按空格，出来的是排�
 curl -fsSL https://cdn.jsdelivr.net/gh/29dev-code/Spacedown@master/scripts/install.sh | bash
 ```
 
-终端下载的文件不带 `com.apple.quarantine` 标记，Gatekeeper 不介入，装完按空格就能看。
-
-**装好之后**
-
-Finder 里选中 `.md` 按空格即可。若机器上还装着 WPS 这类同样接管 markdown 的扩展，
-启动一次 Spacedown，在菜单「显示 → 接管 Markdown 空格预览」里选一次。
-
 ## 用起来
 
 | 动作 | 快捷键 |
